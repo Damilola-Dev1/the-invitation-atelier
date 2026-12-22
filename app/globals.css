@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * The Invitation Atelier — design tokens (Slice 2)
+ *
+ * Source: approved blueprint, docs/BRAND_AND_CONTENT.md and
+ * docs/DESIGN_SYSTEM.md. Components must use these tokens; do not
+ * hardcode hex values in components and do not invent brand colours.
+ *
+ * Contrast on porcelain (#F7F5F0), checked 2026-12-22:
+ *   ink       #20201E  14.98:1  body text
+ *   wine      #702F40   8.88:1  accents, key actions, error text
+ *   warm grey #77716A   4.43:1  large text / decoration ONLY —
+ *                               it misses WCAG AA (4.5:1) for small
+ *                               text, so small secondary copy uses
+ *                               ink until the palette is revisited.
+ *   stone     #D9D3C9   1.37:1  borders and dividers, never text
+ * Porcelain text on wine is 8.88:1; porcelain on ink is 14.98:1.
+ *
+ * Semantic success/warning/danger/info tokens are deliberately not
+ * defined yet: the blueprint says to add them only when a flow needs
+ * them, with contrast checked at that point.
+ */
+@theme inline {
+  --color-porcelain: #f7f5f0;
+  --color-ink: #20201e;
+  --color-wine: #702f40;
+  --color-stone: #d9d3c9;
+  --color-warm-grey: #77716a;
+
+  /* Font variables are set by next/font in app/layout.tsx. */
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Editorial type scale (mobile-first; display sizes also scale
+     fluidly in components with clamp() where a section needs it). */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.18em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.125rem;
+  --text-headline: 2.5rem;
+  --text-headline--line-height: 2.75rem;
+  --text-display: 3.5rem;
+  --text-display--line-height: 3.625rem;
+
+  /* Restrained radii: invitations are stationery, not app cards. */
+  --radius-field: 0.375rem;
+  --radius-panel: 0.75rem;
+
+  /* One soft shadow for raised surfaces; no stacked dramatic shadows. */
+  --shadow-raised: 0 1px 2px rgb(32 32 30 / 0.06), 0 8px 24px rgb(32 32 30 / 0.06);
+
+  --z-header: 40;
+  --z-overlay: 50;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-porcelain font-sans text-body text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-wine text-porcelain;
+  }
+
+  /* Visible keyboard focus everywhere, in brand colour. */
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Motion is decoration only; essential content never depends on it. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
